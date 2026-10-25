@@ -10,6 +10,14 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import useProjectContext from "../../context/ProjectContext";
+import { getProjectInfo } from "../../services/projectApi";
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const getProjectDataLoader = async ({ params }) => {
+  const id = params.projectId;
+  const result = await getProjectInfo(id);
+  return result;
+};
 
 function WorkspaceLayout() {
   const { projectId } = useParams();

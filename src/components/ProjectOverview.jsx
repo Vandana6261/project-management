@@ -6,12 +6,6 @@ import useAuthContext from '../context/AuthContext';
 import useProjectContext from '../context/ProjectContext';
 import AddMemberModal from './AddMemberModal';
 
-// eslint-disable-next-line react-refresh/only-export-components
-export const getProjectDataLoader = async ({ params }) => {
-  const id = params.projectId;
-  const result = await getProjectInfo(id);
-  return result;
-};
 
 function ProjectOverview() {
   const context = useOutletContext();
