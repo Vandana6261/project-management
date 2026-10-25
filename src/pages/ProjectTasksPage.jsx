@@ -50,6 +50,7 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
   const [isAddTaskModalOpen, setIsAddTaskModalOpen] = useState(false);
   const [prefilledStatus, setPrefilledStatus] = useState("BACKLOG");
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isMyTask, setIsMyTask] = useState(false);
 
   // Quick Assign Popover State: taskId currently editing assignees
   const [assigningTaskId, setAssigningTaskId] = useState(null);
@@ -61,6 +62,16 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
       setTasks(projectData.tasks);
     }
   }, [projectData?.tasks]);
+
+    useEffect(() => {
+      if(isMyTask) {
+        let myTasks = projectData.tasks.filter(task => task.assignments.some((assignment) => assignment.user.id === userId))
+        setTasks(myTasks);
+      }
+      else {
+        setTasks(projectData.tasks)
+      }
+    }, [isMyTask])
 
   // Handle outside click for assignee popover
   useEffect(() => {
@@ -269,7 +280,7 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
 
         {/* Views Switcher & Filter Controls */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-cardBorder">
-          {/* View Mode Tabs (GitHub Projects Style: Table vs Board) */}
+          {/* View Mode Tabs (GitHub Projects Sty le: Table vs Board) */}
           <div className="flex items-center bg-inputBg p-1 rounded-xl border border-inputBorder w-fit">
             <button
               onClick={() => setActiveView("table")}
@@ -296,6 +307,21 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
             >
               <Columns3 className="w-3.5 h-3.5 text-primary" />
               <span>Board</span>
+            </button>
+          </div>
+
+          <div className="flex items-center bg-inputBg p-1 rounded-xl border border-inputBorder w-fit">
+            <button
+              onClick={() => setIsMyTask(false)}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all focus:outline-none ${!isMyTask ? "bg-card text-title shadow-sm border border-cardBorder" : "text-muted hover:text-title"}`}
+            >
+              All Task
+            </button>
+            <button
+              onClick={() => setIsMyTask(true)}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all focus:outline-none ${isMyTask ? "bg-card text-title shadow-sm border border-cardBorder" : "text-muted hover:text-title"}`}
+            >
+              My Task
             </button>
           </div>
 

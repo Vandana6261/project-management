@@ -57,7 +57,6 @@ function App() {
             { index: true, element: <ProjectOverview /> },
             { path: "tasks", element: <ProjectTasksPage /> },
             { path: "tasks/:taskId", element: <TaskDetailPage /> },
-            { path: "my-tasks", element: <ProjectTasksPage filterAssignedOnly={true} /> },
             { path: "chatbot", element: <ProjectChatbot /> },
           ],
         },

@@ -54,11 +54,6 @@ function WorkspaceLayout() {
       icon: <CheckSquare className="w-4 h-4" />,
     },
     {
-      name: "Assigned to Me",
-      path: `/workspace/${projectId}/my-tasks`,
-      icon: <UserCheck className="w-4 h-4" />,
-    },
-    {
       name: "AI Assistant",
       path: `/workspace/${projectId}/chatbot`,
       icon: <Bot className="w-4 h-4" />,
