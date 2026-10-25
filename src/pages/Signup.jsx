@@ -21,7 +21,7 @@ function Signup() {
     otp: "",
   };
 
-  const { setUser, setUserEmail } = useAuthContext();
+  const { setUser, setUserEmail, setUserId } = useAuthContext();
   const [formData, setFormData] = useState(initialForm);
 
   const [isEmailVerified, setIsEmailVerified] = useState(false);
@@ -108,6 +108,7 @@ function Signup() {
         setFormData(initialForm);
         setUser(registerResponse.username);
         setUserEmail(registerResponse.email);
+        setUserId(registerResponse.userId);
         navigate("/dashboard");
       }
     } catch (error) {

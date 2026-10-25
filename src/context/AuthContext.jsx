@@ -10,6 +10,7 @@ export const AuthProvider = ({ children }) => {
   const [userEmail, setUserEmail] = useState(null);
   const [uLoading, setULoading] = useState(true);
   const [error, setError] = useState(null);
+  const [userId, setUserId] = useState(null);
 
   useEffect(() => {
     async function firstCall() {
@@ -19,6 +20,7 @@ export const AuthProvider = ({ children }) => {
         if (isUser && isUser.success && isUser.username) {
           setUser(isUser.username);
           setUserEmail(isUser.email || null);
+          setUserId(isUser.userId);
           setError(null);
         } else {
           setUser(null);
@@ -49,7 +51,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, setUser, userEmail, setUserEmail, uLoading, error, logout }}>
+    <AuthContext.Provider value={{ user, setUser, userEmail, setUserEmail, userId, setUserId, uLoading, error, logout }}>
       {children}
     </AuthContext.Provider>
   )

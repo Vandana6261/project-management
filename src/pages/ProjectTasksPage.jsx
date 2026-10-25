@@ -32,11 +32,13 @@ import {
 } from "../utils/taskUtils";
 import { updateTask, getProjectInfo, invalidateProjectCache } from "../services/projectApi";
 import AddTaskModal from "../components/AddTaskModal";
+import useAuthContext from "../context/AuthContext";
 
 function ProjectTasksPage({ filterAssignedOnly = false }) {
   const { projectId } = useParams();
   const context = useOutletContext();
   const navigate = useNavigate();
+  const { userId } = useAuthContext();
 
   const projectData = context?.projectData || context?.project;
   

@@ -11,7 +11,7 @@ import { useNavigate } from "react-router-dom";
 import useAuthContext from "../context/AuthContext";
 
 function Login() {
-  const { setUser, setUserEmail } = useAuthContext();
+  const { setUser, setUserEmail, setUserId } = useAuthContext();
 
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -41,6 +41,7 @@ function Login() {
       setFormData({ email: "", password: "" });
       setUser(loginRes.username);
       setUserEmail(loginRes.email);
+      setUserId(loginRes.userId);
       navigate("/dashboard");
     } catch (error) {
       console.error(error);
