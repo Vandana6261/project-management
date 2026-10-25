@@ -9,13 +9,12 @@ import useProjectContext from "../context/ProjectContext";
 
 function Dashboard() {
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const { projects, loading, hasFetched, fetchProjects, tasks, fetchAssignedTasks } = useProjectContext();
+  const { projects, loading, hasFetched, fetchProjects } = useProjectContext();
   // const projects = []
 
   useEffect(() => {
     fetchProjects(); // Will only execute an API call if projects haven't been fetched yet
-    fetchAssignedTasks();
-  }, [fetchProjects, fetchAssignedTasks]);
+  }, [fetchProjects]);
 
   return (
     <div className="min-h-screen bg-page text-body p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-8 select-none">
@@ -51,7 +50,6 @@ function Dashboard() {
           ) : (
             <ProjectList projects={projects} />
           )}
-          <MyTasks tasks={tasks} />
         </div>
 
         <div className="space-y-8">
