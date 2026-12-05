@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import Login from "./Login";
-import Signup from "./Signup";
+import Login from "../components/auth/Login";
+import Signup from "../components/auth/Signup";
 
 
 const switcherBtnBase = "w-full py-2 px-4 rounded-lg text-sm font-semibold transition-all duration-300 cursor-pointer";

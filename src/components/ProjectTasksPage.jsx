@@ -31,14 +31,16 @@ import {
   getAvatarColor,
 } from "../utils/taskUtils";
 import { updateTask, getProjectInfo, invalidateProjectCache } from "../services/projectApi";
-import AddTaskModal from "../components/AddTaskModal";
+import AddTaskModal from "./AddTaskModal";
 import useAuthContext from "../context/AuthContext";
+import useProjectContext from "../context/ProjectContext";
 
 function ProjectTasksPage({ filterAssignedOnly = false }) {
   const { projectId } = useParams();
   const context = useOutletContext();
   const navigate = useNavigate();
   const { userId } = useAuthContext();
+  const { fetchProjectById } = useProjectContext()
 
   const projectData = context?.projectData || context?.project;
   
@@ -56,22 +58,6 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
   const [assigningTaskId, setAssigningTaskId] = useState(null);
   const assignPopoverRef = useRef(null);
 
-  // Sync tasks from context or projectData
-  useEffect(() => {
-    if (projectData?.tasks) {
-      setTasks(projectData.tasks);
-    }
-  }, [projectData?.tasks]);
-
-    useEffect(() => {
-      if(isMyTask) {
-        let myTasks = projectData.tasks.filter(task => task.assignments.some((assignment) => assignment.user.id === userId))
-        setTasks(myTasks);
-      }
-      else {
-        setTasks(projectData.tasks)
-      }
-    }, [isMyTask])
 
   // Handle outside click for assignee popover
   useEffect(() => {
@@ -102,12 +88,13 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
   // Helper to update a task status locally and via API
   const handleStatusChange = async (taskId, newStatus) => {
     // Optimistic update
-    setTasks((prev) =>
-      prev.map((t) => (t.id === taskId ? { ...t, status: newStatus } : t))
-    );
-
+    // setTasks((prev) =>
+    //   prev.map((t) => (t.id === taskId ? { ...t, status: newStatus } : t))
+    // );
+    console.log(projectId, "projectId")
     try {
       await updateTask(taskId, { status: newStatus }, projectId);
+      await fetchProjectById(projectId);
     } catch (err) {
       console.error("Failed to update task status:", err);
       // Revert on error
@@ -158,7 +145,7 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
       // Filter by search query
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
-        const matchesTitle = task.title?.toLowerCase().includes(query);
+        const matchesTite = task.title?.toLolwerCase().includes(query);
         const matchesDesc = task.description?.toLowerCase().includes(query);
         const matchesAssignee = task.assignments?.some(
           (a) =>
@@ -229,6 +216,23 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
     setPrefilledStatus(status);
     setIsAddTaskModalOpen(true);
   };
+
+  // Sync tasks from context or projectData
+  useEffect(() => {
+    if (projectData?.tasks) {
+      setTasks(projectData.tasks);
+    }
+  }, [projectData?.tasks]);
+
+    useEffect(() => {
+      if(isMyTask) {
+        let myTasks = projectData.tasks.filter(task => task.assignments.some((assignment) => assignment.user.id === userId))
+        setTasks(myTasks);
+      }
+      else {
+        setTasks(projectData.tasks)
+      }
+    }, [isMyTask, handleStatusChange])
 
   return (
     <div className="space-y-6 pb-12 animate-fadeIn">

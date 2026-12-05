@@ -12,7 +12,7 @@ import { ProjectProvider } from './context/ProjectContext'
 import WorkspaceLayout from './pages/layout/WorkspaceLayout'
 import ProjectOverview from './components/ProjectOverview'
 import { getProjectDataLoader } from './pages/layout/WorkspaceLayout'
-import ProjectTasksPage from './pages/ProjectTasksPage'
+import ProjectTasksPage from './components/ProjectTasksPage'
 import TaskDetailPage from './pages/TaskDetailPage'
 
 const ProjectChatbot = () => <div className="text-title font-bold text-xl">Project AI Assistant</div>;

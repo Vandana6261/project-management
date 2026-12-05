@@ -75,3 +75,9 @@ export const updateTask = async (taskId, updateData, projectId) => {
     }
     return result;
 }
+
+
+export const getMyTask = async (projectId) => {
+    const res = await cusApi.get(`project/task/assigned-task?projectId=${projectId}`);
+    return res.json();
+}

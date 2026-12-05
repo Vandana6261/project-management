@@ -348,9 +348,9 @@ function TaskDetailPage() {
                     <button
                       onClick={handleSaveDescription}
                       disabled={isSaving}
-                      className="px-4 py-1.5 rounded-xl bg-primary hover:bg-primaryHover text-white text-xs font-bold transition-all cursor-pointer"
+                      className={`px-4 py-1.5 rounded-xl bg-primary hover:bg-primaryHover text-white text-xs font-bold transition-all cursor-pointer ${isSaving ? "bg-primary/70" : "bg-primary"}`}
                     >
-                      Save Description
+                      {isSaving ? "Saving...." : "Save Description"}
                     </button>
                   </div>
                 </div>
