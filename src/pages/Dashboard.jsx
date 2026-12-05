@@ -1,15 +1,14 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import StatsOverview from "../components/StatsOverview";
 import ProjectList from "../components/ProjectList";
 import RecentActivity from "../components/RecentActivity";
-import MyTasks from "../components/MyTasks";
 import QuickActions from "../components/QuickActions";
 import ProjectForm from "../components/ProjectForm";
 import useProjectContext from "../context/ProjectContext";
 
 function Dashboard() {
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const { projects, loading, hasFetched, fetchProjects } = useProjectContext();
+  const { projects, hasFetched, fetchProjects } = useProjectContext();
   // const projects = []
 
   useEffect(() => {

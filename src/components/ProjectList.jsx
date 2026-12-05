@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigation } from "react-router-dom";
 import { Calendar, ArrowRight, UserPlus, FolderKanban, PlusSquare } from "lucide-react";
 import AddMemberModal from "./AddMemberModal";

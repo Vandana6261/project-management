@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { useParams, Link, useNavigate, useOutletContext } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useParams, Link, useOutletContext } from "react-router-dom";
 import {
   ArrowLeft,
   Clock,
@@ -23,7 +23,6 @@ import { getTaskById, updateTask, invalidateProjectCache } from "../services/pro
 
 function TaskDetailPage() {
   const { projectId, taskId } = useParams();
-  const navigate = useNavigate();
   const context = useOutletContext();
   const projectData = context?.projectData || context?.project;
 
@@ -142,7 +141,7 @@ function TaskDetailPage() {
     const currentMemberIds = (task.assignments || []).map(
       (a) => a.user?.id || a.userId
     );
-    let newMemberIds = [];
+    let newMemberIds;
 
     if (currentMemberIds.includes(userId)) {
       newMemberIds = currentMemberIds.filter((id) => id !== userId);

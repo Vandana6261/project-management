@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext, useCallback, useRef } from "react";
+import { createContext, useState, useContext, useCallback, useRef } from "react";
 import { cusApi } from "../services/customFetch";
 
 const ProjectContext = createContext();
@@ -11,9 +11,7 @@ export const ProjectProvider = ({ children }) => {
 
   const [isWorkSpaceSidebarOpen, setIsWorkSpaceSidebarOpen] = useState(false);
 
-  // Synchronous cache flags that persist across re-renders
   const hasFetchedProjectsRef = useRef(false);
-  const hasFetchedTasksRef = useRef(false);
 
   // Memoized fetch function so it can be safely used in useEffects
   const fetchProjects = useCallback(async (forceRefresh = false) => {

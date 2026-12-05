@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
-import { Link, useNavigate, useOutletContext, useParams } from "react-router-dom";
+import { useState, useEffect, useMemo, useRef } from "react";
+import { Link, useOutletContext, useParams } from "react-router-dom";
 import {
   CircleDot,
   CheckCircle2,
@@ -9,17 +9,13 @@ import {
   XCircle,
   Plus,
   Search,
-  Filter,
   Columns3,
   Table as TableIcon,
   ChevronDown,
   Calendar,
-  Users,
   UserPlus,
   RefreshCw,
   ExternalLink,
-  Tag,
-  AlertCircle,
   X,
   Check,
 } from "lucide-react";
@@ -35,10 +31,9 @@ import AddTaskModal from "./AddTaskModal";
 import useAuthContext from "../context/AuthContext";
 import useProjectContext from "../context/ProjectContext";
 
-function ProjectTasksPage({ filterAssignedOnly = false }) {
+function ProjectTasksPage() {
   const { projectId } = useParams();
   const context = useOutletContext();
-  const navigate = useNavigate();
   const { userId } = useAuthContext();
   const { fetchProjectById } = useProjectContext()
 
@@ -145,7 +140,7 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
       // Filter by search query
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
-        const matchesTite = task.title?.toLolwerCase().includes(query);
+        const matchesTitle = task.title?.toLowerCase().includes(query);
         const matchesDesc = task.description?.toLowerCase().includes(query);
         const matchesAssignee = task.assignments?.some(
           (a) =>
@@ -232,7 +227,7 @@ function ProjectTasksPage({ filterAssignedOnly = false }) {
       else {
         setTasks(projectData.tasks)
       }
-    }, [isMyTask, handleStatusChange])
+    }, [isMyTask, projectData?.tasks, userId])
 
   return (
     <div className="space-y-6 pb-12 animate-fadeIn">

@@ -1,5 +1,3 @@
-import React from "react";
-
 function StatsOverview() {
   const stats = [
     { title: "Active Projects", value: "8", change: "+2 this week", accent: "text-primary" },
