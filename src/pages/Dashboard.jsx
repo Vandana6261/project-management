@@ -1,22 +1,20 @@
 import { useEffect, useState } from "react";
 import StatsOverview from "../components/StatsOverview";
 import ProjectList from "../components/ProjectList";
-import RecentActivity from "../components/RecentActivity";
-import QuickActions from "../components/QuickActions";
 import ProjectForm from "../components/ProjectForm";
 import useProjectContext from "../context/ProjectContext";
 
 function Dashboard() {
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const { projects, hasFetched, fetchProjects } = useProjectContext();
+  const { projects, hasFetched, page, fetchProjects } = useProjectContext();
   // const projects = []
 
   useEffect(() => {
-    fetchProjects(); // Will only execute an API call if projects haven't been fetched yet
-  }, [fetchProjects]);
+    fetchProjects(page); // Will only execute an API call if this page hasn't been fetched yet
+  }, [fetchProjects, page]);
 
   return (
-    <div className="min-h-screen bg-page text-body p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-8 select-none">
+    <div className="min-h-screen bg-page w-full text-body p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-8 select-none">
       {/* Header Banner */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
@@ -40,7 +38,7 @@ function Dashboard() {
       <StatsOverview projects={projects} />
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="">
         <div className="lg:col-span-2 space-y-8">
           {!hasFetched && projects.length === 0 ? (
             <div className="p-10 text-center text-xs text-muted border border-dashed border-cardBorder rounded-2xl bg-card">
@@ -51,10 +49,6 @@ function Dashboard() {
           )}
         </div>
 
-        <div className="space-y-8">
-          <QuickActions onOpenCreateModal={() => setShowCreateModal(true)} />
-          <RecentActivity />
-        </div>
       </div>
 
       {/* Modal Container for Project Form */}

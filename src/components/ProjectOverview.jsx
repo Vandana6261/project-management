@@ -171,18 +171,7 @@ function ProjectOverview() {
                   <span className="text-[var(--color-title)] font-semibold mt-0.5 block">{formatDate(projectData.dueDate)}</span>
                 </div>
               </div>
-
-              {/* Owner / Admin Action Button in Header */}
-              {isOwnerOrAdmin && (
-                <button
-                  onClick={() => setIsAddMemberModalOpen(true)}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primaryHover)] text-white text-xs font-bold shadow-sm shadow-[var(--color-primary)]/20 transition-all cursor-pointer self-start sm:self-center"
-                  title="Add Member to Project"
-                >
-                  <UserPlus className="w-3.5 h-3.5" />
-                  <span>Add Member</span>
-                </button>
-              )}
+                
             </div>
           </div>
         </div>
