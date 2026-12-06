@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { createProject, getOptions } from "../services/projectApi";
 import useProjectContext from "../context/ProjectContext";
 
@@ -20,8 +20,6 @@ function ProjectForm({ onSuccess }) {
   // Controlled form state matching your needed fields
   const [formData, setFormData] = useState(initialFormState);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [resError, setResError] = useState({});
-  // const [errors, setInputError] = useState({});
   const [inputError, setInputError] = useState({});
 
   useEffect(() => {
@@ -39,7 +37,6 @@ function ProjectForm({ onSuccess }) {
   }, []);
 
   const handleChange = (e) => {
-    setResError({});
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     // Clear validation error dynamically when the field is updated
@@ -86,7 +83,7 @@ function ProjectForm({ onSuccess }) {
       };
       const res = await createProject(payload);
       if (!res.success) {
-        setResError({ message: res.message });
+        console.error(res.message);
         return;
       }
       console.log(res)

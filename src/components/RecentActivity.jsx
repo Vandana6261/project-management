@@ -1,5 +1,3 @@
-import React from "react";
-
 function RecentActivity() {
   const activities = [
     {

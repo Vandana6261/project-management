@@ -1,5 +1,3 @@
-import React from "react";
-
 function QuickActions({ onOpenCreateModal }) {
   return (
     <div className="p-6 rounded-2xl bg-card border border-cardBorder shadow-sm">

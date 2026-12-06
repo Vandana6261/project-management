@@ -1,11 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   CheckSquare,
   X,
-  Calendar,
-  AlignLeft,
-  ShieldAlert,
-  Users,
 } from "lucide-react";
 import {
   addTaskInProject,

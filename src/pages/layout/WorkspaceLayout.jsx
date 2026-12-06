@@ -1,18 +1,15 @@
-
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useParams, Outlet, NavLink, Link, useLoaderData } from "react-router-dom";
 import {
-  LayoutDashboard,
-  CheckSquare,
   UserCheck,
   Bot,
   X,
   ArrowLeft,
+  CheckSquare,
 } from "lucide-react";
 import useProjectContext from "../../context/ProjectContext";
 import { getProjectInfo } from "../../services/projectApi";
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const getProjectDataLoader = async ({ params }) => {
   const id = params.projectId;
   const result = await getProjectInfo(id);
@@ -45,11 +42,11 @@ function WorkspaceLayout() {
     {
       name: "Overview",
       path: `/workspace/${projectId}`,
-      icon: <LayoutDashboard className="w-4 h-4" />,
+      icon: <UserCheck className="w-4 h-4" />,
       exact: true,
     },
     {
-      name: "All Tasks",
+      name: "Tasks",
       path: `/workspace/${projectId}/tasks`,
       icon: <CheckSquare className="w-4 h-4" />,
     },

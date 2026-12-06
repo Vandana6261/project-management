@@ -161,16 +161,15 @@ export const parseTaskContent = (rawText = "") => {
     for (let i = 0; i < indices.length; i++) {
       const current = indices[i];
       const nextIdx = i + 1 < indices.length ? indices[i + 1].idx : rawText.length;
-      let sectionContent = "";
 
       if (current.name === "reasons") {
-        sectionContent = rawText.substring(current.idx + reasonsMarker.length, nextIdx).trim();
+        let sectionContent = rawText.substring(current.idx + reasonsMarker.length, nextIdx).trim();
         reasons = sectionContent;
       } else if (current.name === "criteria") {
-        sectionContent = rawText.substring(current.idx + criteriaMarker.length, nextIdx).trim();
+        let sectionContent = rawText.substring(current.idx + criteriaMarker.length, nextIdx).trim();
         criteria = sectionContent;
       } else if (current.name === "custom") {
-        sectionContent = rawText.substring(current.idx + customMarker.length, nextIdx).trim();
+        let sectionContent = rawText.substring(current.idx + customMarker.length, nextIdx).trim();
         try {
           customFields = JSON.parse(sectionContent);
         } catch {

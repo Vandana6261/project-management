@@ -68,10 +68,10 @@ export const cusApi = {
     customFetch(url, {
       method: "DELETE",
     }),
-  
-  patch: (url, body) => 
+
+  patch: (url, body) =>
     customFetch(url, {
       method: "PATCH",
       body,
-    })
+    }),
 };
